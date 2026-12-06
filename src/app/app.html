@@ -1,0 +1,14 @@
+@if (isAuthenticated) {
+  <div class="app-container">
+    <app-sidebar></app-sidebar>
+    <main class="main-content">
+      <div class="content-wrapper">
+        <router-outlet />
+      </div>
+    </main>
+  </div>
+} @else {
+  <div class="app-container-fullscreen">
+    <router-outlet />
+  </div>
+}

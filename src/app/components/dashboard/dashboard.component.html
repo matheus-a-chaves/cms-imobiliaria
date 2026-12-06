@@ -1,0 +1,345 @@
+<div class="dashboard">
+  <div class="dashboard-header">
+    <div class="header-content">
+      <h1 class="page-title">Dashboard</h1>
+      <p class="page-subtitle">Bem-vindo ao painel de controle</p>
+    </div>
+    <button class="btn-primary" routerLink="/imoveis/novo">
+      <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
+        <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"/>
+      </svg>
+      Novo Imóvel
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Carregando estatísticas...</p>
+    <p class="loading-detail">Conectando ao servidor...</p>
+  </div>
+
+  <div *ngIf="error" class="error-state">
+    <svg width="48" height="48" fill="currentColor" viewBox="0 0 20 20">
+      <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+    </svg>
+    <p>{{ error }}</p>
+    <button class="btn-secondary" (click)="carregarEstatisticas()">Tentar Novamente</button>
+  </div>
+
+  <div *ngIf="!loading && !error" class="dashboard-content">
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+      <div class="stat-card stat-card-primary">
+        <div class="stat-icon">
+          <svg fill="currentColor" viewBox="0 0 20 20">
+            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <div class="stat-label">Total de Imóveis</div>
+          <div class="stat-value">{{ stats.total }}</div>
+          <div class="stat-trend trend-up">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M12 7a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0V8.414l-4.293 4.293a1 1 0 01-1.414 0L8 10.414l-4.293 4.293a1 1 0 01-1.414-1.414l5-5a1 1 0 011.414 0L11 10.586 14.586 7H12z" clip-rule="evenodd"/>
+            </svg>
+            <span>+ 16%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-card stat-card-success">
+        <div class="stat-icon">
+          <svg fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <div class="stat-label">Disponíveis</div>
+          <div class="stat-value">{{ stats.disponiveis }}</div>
+          <div class="stat-description">Prontos para venda</div>
+        </div>
+      </div>
+
+      <div class="stat-card stat-card-info">
+        <div class="stat-icon">
+          <svg fill="currentColor" viewBox="0 0 20 20">
+            <path d="M8.433 7.418c.155-.103.346-.196.567-.267v1.698a2.305 2.305 0 01-.567-.267C8.07 8.34 8 8.114 8 8c0-.114.07-.34.433-.582zM11 12.849v-1.698c.22.071.412.164.567.267.364.243.433.468.433.582 0 .114-.07.34-.433.582a2.305 2.305 0 01-.567.267z"/>
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-13a1 1 0 10-2 0v.092a4.535 4.535 0 00-1.676.662C6.602 6.234 6 7.009 6 8c0 .99.602 1.765 1.324 2.246.48.32 1.054.545 1.676.662v1.941c-.391-.127-.68-.317-.843-.504a1 1 0 10-1.51 1.31c.562.649 1.413 1.076 2.353 1.253V15a1 1 0 102 0v-.092a4.535 4.535 0 001.676-.662C13.398 13.766 14 12.991 14 12c0-.99-.602-1.765-1.324-2.246A4.535 4.535 0 0011 9.092V7.151c.391.127.68.317.843.504a1 1 0 101.511-1.31c-.563-.649-1.413-1.076-2.354-1.253V5z" clip-rule="evenodd"/>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <div class="stat-label">Valor Total</div>
+          <div class="stat-value stat-value-sm">{{ formatarValor(stats.valorTotalEstoque) }}</div>
+          <div class="stat-description">Em estoque</div>
+        </div>
+      </div>
+
+      <div class="stat-card stat-card-warning">
+        <div class="stat-icon">
+          <svg fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <div class="stat-label">Vendidos</div>
+          <div class="stat-value">{{ stats.vendidos }}</div>
+          <div class="stat-description">{{ formatarValor(stats.valorTotalVendas) }}</div>
+        </div>
+      </div>
+
+      <div class="stat-card stat-card-purple">
+        <div class="stat-icon">
+          <svg fill="currentColor" viewBox="0 0 20 20">
+            <path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4z"/>
+            <path fill-rule="evenodd" d="M18 9H2v5a2 2 0 002 2h12a2 2 0 002-2V9zM4 13a1 1 0 011-1h1a1 1 0 110 2H5a1 1 0 01-1-1zm5-1a1 1 0 100 2h1a1 1 0 100-2H9z" clip-rule="evenodd"/>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <div class="stat-label">Alugados</div>
+          <div class="stat-value">{{ stats.alugados }}</div>
+          <div class="stat-description">{{ formatarValor(stats.receitaMensalAluguel) }}/mês</div>
+        </div>
+      </div>
+
+      <div class="stat-card stat-card-teal">
+        <div class="stat-icon">
+          <svg fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2.586l-1.293 1.293a1 1 0 101.414 1.414L10 15.414l2.293 2.293a1 1 0 001.414-1.414L12.414 15H15a2 2 0 002-2V5a1 1 0 100-2H3zm11.707 4.707a1 1 0 00-1.414-1.414L10 9.586 8.707 8.293a1 1 0 00-1.414 0l-2 2a1 1 0 101.414 1.414L8 10.414l1.293 1.293a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <div class="stat-label">Valor Médio</div>
+          <div class="stat-value stat-value-sm">{{ formatarValor(stats.valorMedioImovel) }}</div>
+          <div class="stat-description">Por imóvel</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Métricas Financeiras -->
+    <div class="financial-metrics">
+      <h3 class="section-title">Métricas Financeiras</h3>
+      <div class="metrics-grid">
+        <div class="metric-card metric-gradient-1">
+          <div class="metric-icon">
+            <svg fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+            </svg>
+          </div>
+          <div class="metric-content">
+            <div class="metric-label">Total em Vendas</div>
+            <div class="metric-value">{{ formatarValor(stats.valorTotalVendas) }}</div>
+            <div class="metric-bar">
+              <div class="metric-fill" [style.width.%]="getFinancialPercentage('vendas')"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="metric-card metric-gradient-2">
+          <div class="metric-icon">
+            <svg fill="currentColor" viewBox="0 0 20 20">
+              <path d="M8.433 7.418c.155-.103.346-.196.567-.267v1.698a2.305 2.305 0 01-.567-.267C8.07 8.34 8 8.114 8 8c0-.114.07-.34.433-.582zM11 12.849v-1.698c.22.071.412.164.567.267.364.243.433.468.433.582 0 .114-.07.34-.433.582a2.305 2.305 0 01-.567.267z"/>
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-13a1 1 0 10-2 0v.092a4.535 4.535 0 00-1.676.662C6.602 6.234 6 7.009 6 8c0 .99.602 1.765 1.324 2.246.48.32 1.054.545 1.676.662v1.941c-.391-.127-.68-.317-.843-.504a1 1 0 10-1.51 1.31c.562.649 1.413 1.076 2.353 1.253V15a1 1 0 102 0v-.092a4.535 4.535 0 001.676-.662C13.398 13.766 14 12.991 14 12c0-.99-.602-1.765-1.324-2.246A4.535 4.535 0 0011 9.092V7.151c.391.127.68.317.843.504a1 1 0 101.511-1.31c-.563-.649-1.413-1.076-2.354-1.253V5z" clip-rule="evenodd"/>
+            </svg>
+          </div>
+          <div class="metric-content">
+            <div class="metric-label">Estoque Disponível</div>
+            <div class="metric-value">{{ formatarValor(stats.valorTotalEstoque) }}</div>
+            <div class="metric-bar">
+              <div class="metric-fill" [style.width.%]="getFinancialPercentage('estoque')"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="metric-card metric-gradient-3">
+          <div class="metric-icon">
+            <svg fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/>
+            </svg>
+          </div>
+          <div class="metric-content">
+            <div class="metric-label">Receita Mensal</div>
+            <div class="metric-value">{{ formatarValor(stats.receitaMensalAluguel) }}</div>
+            <div class="metric-bar">
+              <div class="metric-fill" [style.width.%]="getFinancialPercentage('aluguel')"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="charts-grid">
+      <!-- Distribuição por Tipo -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3 class="chart-title">Distribuição por Tipo</h3>
+          <button class="chart-menu">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="chart-content">
+          <!-- Gráfico de Pizza -->
+          <div class="pie-chart-container" *ngIf="stats.porTipo.length > 0">
+            <svg class="pie-chart" viewBox="0 0 200 200">
+              <circle cx="100" cy="100" r="80" fill="transparent"
+                      stroke="#667eea" stroke-width="40"
+                      [attr.stroke-dasharray]="getPieSegment(0)"
+                      stroke-dashoffset="0" transform="rotate(-90 100 100)"/>
+              <circle cx="100" cy="100" r="80" fill="transparent"
+                      stroke="#10B981" stroke-width="40"
+                      [attr.stroke-dasharray]="getPieSegment(1)"
+                      [attr.stroke-dashoffset]="getPieOffset(0)"
+                      transform="rotate(-90 100 100)"/>
+              <circle cx="100" cy="100" r="80" fill="transparent"
+                      stroke="#F59E0B" stroke-width="40"
+                      [attr.stroke-dasharray]="getPieSegment(2)"
+                      [attr.stroke-dashoffset]="getPieOffset(1)"
+                      transform="rotate(-90 100 100)"/>
+              <circle cx="100" cy="100" r="80" fill="transparent"
+                      stroke="#8B5CF6" stroke-width="40"
+                      [attr.stroke-dasharray]="getPieSegment(3)"
+                      [attr.stroke-dashoffset]="getPieOffset(2)"
+                      transform="rotate(-90 100 100)"/>
+            </svg>
+            <div class="pie-center">
+              <div class="pie-total">{{ stats.total }}</div>
+              <div class="pie-label">Imóveis</div>
+            </div>
+          </div>
+
+          <!-- Lista de tipos -->
+          <div class="tipo-list">
+            <div *ngFor="let item of stats.porTipo; let i = index" class="tipo-item">
+              <div class="tipo-info">
+                <div class="tipo-dot" [style.background]="getTipoColor(i)"></div>
+                <span class="tipo-label">{{ getTipoLabel(item.tipo) }}</span>
+              </div>
+              <div class="tipo-stats">
+                <span class="tipo-value">{{ item.quantidade }}</span>
+                <span class="tipo-percentage">{{ (item.quantidade / stats.total * 100).toFixed(1) }}%</span>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="stats.porTipo.length === 0" class="empty-state">
+            <p>Nenhum imóvel cadastrado ainda</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Status Overview -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3 class="chart-title">Status dos Imóveis</h3>
+          <button class="chart-menu">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="chart-content">
+          <div class="progress-list">
+            <div class="progress-item">
+              <div class="progress-header">
+                <span class="progress-label">Disponíveis</span>
+                <span class="progress-value">{{ stats.disponiveis }}</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill progress-fill-success"
+                     [style.width.%]="(stats.disponiveis / stats.total * 100)"></div>
+              </div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-header">
+                <span class="progress-label">Vendidos</span>
+                <span class="progress-value">{{ stats.vendidos }}</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill progress-fill-warning"
+                     [style.width.%]="(stats.vendidos / stats.total * 100)"></div>
+              </div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-header">
+                <span class="progress-label">Alugados</span>
+                <span class="progress-value">{{ stats.alugados }}</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill progress-fill-info"
+                     [style.width.%]="(stats.alugados / stats.total * 100)"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Últimos Imóveis Cadastrados -->
+    <div class="recent-properties" *ngIf="stats.ultimosImoveis.length > 0">
+      <h3 class="section-title">Últimos Imóveis Cadastrados</h3>
+      <div class="properties-list">
+        <div *ngFor="let imovel of stats.ultimosImoveis" class="property-card">
+          <div class="property-info">
+            <div class="property-header">
+              <h4 class="property-title">{{ imovel.titulo || 'Sem título' }}</h4>
+              <span class="property-badge" [ngClass]="getStatusClass(imovel.status)">
+                {{ getStatusLabel(imovel.status) }}
+              </span>
+            </div>
+            <p class="property-address">
+              {{ imovel.endereco.logradouro }}, {{ imovel.endereco.bairro }} - {{ imovel.endereco.cidade }}/{{ imovel.endereco.estado }}
+            </p>
+            <div class="property-details">
+              <span class="property-type">{{ getTipoLabel(imovel.tipoImovel) }}</span>
+              <span class="property-separator">•</span>
+              <span *ngIf="imovel.quartos" class="property-feature">{{ imovel.quartos }} quartos</span>
+              <span *ngIf="imovel.quartos" class="property-separator">•</span>
+              <span *ngIf="imovel.areaConstruida" class="property-feature">{{ imovel.areaConstruida }}m²</span>
+            </div>
+          </div>
+          <div class="property-price">
+            <div class="price-value">{{ formatarValor(imovel.precoVenda || imovel.valorAluguel || 0) }}</div>
+            <div class="price-label">{{ imovel.precoVenda ? 'Venda' : 'Aluguel' }}</div>
+          </div>
+          <button class="property-action" [routerLink]="['/imoveis', imovel.idImovel]">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+      <h3 class="section-title">Ações Rápidas</h3>
+      <div class="actions-grid">
+        <button class="action-card" routerLink="/imoveis/novo">
+          <div class="action-icon action-icon-primary">
+            <svg fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"/>
+            </svg>
+          </div>
+          <div class="action-content">
+            <h4 class="action-title">Cadastrar Imóvel</h4>
+            <p class="action-description">Adicione um novo imóvel ao sistema</p>
+          </div>
+        </button>
+
+        <button class="action-card" routerLink="/imoveis">
+          <div class="action-icon action-icon-success">
+            <svg fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/>
+              <path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm9.707 5.707a1 1 0 00-1.414-1.414L9 12.586l-1.293-1.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+            </svg>
+          </div>
+          <div class="action-content">
+            <h4 class="action-title">Gerenciar Imóveis</h4>
+            <p class="action-description">Visualize e edite todos os imóveis</p>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
